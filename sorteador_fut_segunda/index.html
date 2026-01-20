@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteador de Times</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <header>
+        <img src="https://i.postimg.cc/RZrBhdTq/Logo_fut_segunda.jpg" alt="Logo Fut Segunda" class="logo-header">
+        <h1>SORTEADOR DE TIMES</h1>
+    </header>
+
+    <main>
+        <section id="selecione-jogadores">
+            <h3>SELECIONE OS JOGADORES</h3>
+            <p>Selecione o nome de acordo com a lista dos 16</p>
+            <div id="lista-jogadores"></div>
+        </section>
+
+        <section id="atletas-selecionados">
+            <h3>ATLETAS SELECIONADOS</h3>
+            <div id="lista-selecionados"></div>
+            <button id="sortear-times" disabled>SORTEAR OS TIMES</button>
+        </section>
+
+        <!-- Nova seção de preview visual dos times -->
+        <section id="preview-escalacao" style="display: none;">
+            <h3>PREVIEW DA ESCALAÇÃO</h3>
+            <div id="canvas-escalacao">
+                <div class="header">
+                    ESCALAÇÃO
+                    <img src="https://i.postimg.cc/RZrBhdTq/Logo_fut_segunda.jpg" class="team-logo" alt="Logo Time">
+                </div>
+
+                <div class="teams-container">
+                    <!-- Coluna CLARO -->
+                    <div class="column column-claro">
+                        <div class="team-title">CLARO</div>
+                        <div class="player-list">
+                            <div class="player-row"><span class="number">01</span> <span class="name-placeholder" data-placeholder="claro_01">-</span></div>
+                            <div class="player-row"><span class="number">02</span> <span class="name-placeholder" data-placeholder="claro_02">-</span></div>
+                            <div class="player-row"><span class="number">03</span> <span class="name-placeholder" data-placeholder="claro_03">-</span></div>
+                            <div class="player-row"><span class="number">04</span> <span class="name-placeholder" data-placeholder="claro_04">-</span></div>
+                            <div class="player-row"><span class="number">05</span> <span class="name-placeholder" data-placeholder="claro_05">-</span></div>
+                            <div class="player-row"><span class="number">06</span> <span class="name-placeholder" data-placeholder="claro_06">-</span></div>
+                            <div class="player-row"><span class="number">07</span> <span class="name-placeholder" data-placeholder="claro_07">-</span></div>
+                            <div class="player-row"><span class="number">08</span> <span class="name-placeholder" data-placeholder="claro_08">-</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna ESCURO -->
+                    <div class="column column-escuro">
+                        <div class="team-title">ESCURO</div>
+                        <div class="player-list">
+                            <div class="player-row"><span class="number">01</span> <span class="name-placeholder" data-placeholder="escuro_01">-</span></div>
+                            <div class="player-row"><span class="number">02</span> <span class="name-placeholder" data-placeholder="escuro_02">-</span></div>
+                            <div class="player-row"><span class="number">03</span> <span class="name-placeholder" data-placeholder="escuro_03">-</span></div>
+                            <div class="player-row"><span class="number">04</span> <span class="name-placeholder" data-placeholder="escuro_04">-</span></div>
+                            <div class="player-row"><span class="number">05</span> <span class="name-placeholder" data-placeholder="escuro_05">-</span></div>
+                            <div class="player-row"><span class="number">06</span> <span class="name-placeholder" data-placeholder="escuro_06">-</span></div>
+                            <div class="player-row"><span class="number">07</span> <span class="name-placeholder" data-placeholder="escuro_07">-</span></div>
+                            <div class="player-row"><span class="number">08</span> <span class="name-placeholder" data-placeholder="escuro_08">-</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button id="download-escalacao-png" disabled>BAIXAR ESCALAÇÃO EM PNG</button>
+        </section>
+
+        <!-- Seção antiga de escalação (mantida para compatibilidade) -->
+        <section id="escalacao" style="display: none;">
+            <h3>ESCALAÇÃO</h3>
+            <div class="times-container">
+                <div class="time-bloco">
+                    <h4>TIME ESCURO</h4>
+                    <ul id="time-escuro-lista"></ul>
+                </div>
+                <div class="time-bloco">
+                    <h4>TIME CLARO</h4>
+                    <ul id="time-claro-lista"></ul>
+                </div>
+            </div>
+        </section>
+
+        <button id="reiniciar">REINICIAR</button>
+    </main>
+
+    <script src="src/js/script.js"></script>
+</body>
+</html>

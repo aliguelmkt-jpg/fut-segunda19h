@@ -1,0 +1,544 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte mais moderna */
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    color: #FFFFFF;
+    line-height: 1.6; /* Melhorar legibilidade */
+}
+
+header {
+    text-align: center;
+    padding: 20px 20px; /* Mais padding */
+    background-color: #0B0B0B;
+    border-bottom: 5px solid #EDB853; /* Borda mais grossa */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); /* Sombra sutil */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.logo-header {
+    height: 80px;
+    width: auto;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    color: #FE5FAF;
+    font-size: 4em; /* Ainda maior */
+    margin: 0 0 15px 0;
+    font-weight: 900;
+    letter-spacing: 4px; /* Mais espaçamento */
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7); /* Sombra no texto */
+}
+
+h3 {
+    color: #EDB853;
+    font-size: 2.2em; /* Aumentado */
+    border-bottom: 4px solid #EDB853; /* Borda mais grossa */
+    padding-bottom: 12px;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase; /* Mais impacto */
+}
+
+main {
+    max-width: 1300px; /* Largura maior */
+    margin: 30px auto; /* Mais margem superior */
+    padding: 25px;
+}
+
+section {
+    margin-bottom: 40px; /* Mais espaçamento entre seções */
+    padding: 30px;
+    background-color: #0B0B0B;
+    border-radius: 15px; /* Mais arredondado */
+    border: 2px solid #333;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); /* Sombra mais pronunciada */
+}
+
+#selecione-jogadores p {
+    text-align: center;
+    color: #FFEEDC;
+    margin-bottom: 25px;
+    font-style: italic;
+    font-size: 1.1em;
+}
+
+#lista-jogadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Ajuste de tamanho */
+    gap: 15px; /* Mais espaçamento */
+    margin-top: 25px;
+}
+
+.player-box {
+    background-color: #0B0B0B;
+    color: #FFFFFF;
+    padding: 15px;
+    border: 2px solid #FFFFFF;
+    cursor: pointer;
+    text-align: center;
+    border-radius: 8px; /* Mais arredondado */
+    transition: all 0.3s ease, background-color 0.4s ease; /* Transição mais suave */
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.player-box:hover {
+    border-color: #FE5FAF;
+    transform: translateY(-3px) scale(1.02); /* Efeito mais pronunciado */
+    box-shadow: 0 6px 15px rgba(254, 95, 175, 0.4);
+}
+
+.player-box.selected {
+    background-color: #FFEEDC;
+    color: #000000;
+    border-color: #EDB853;
+    box-shadow: 0 4px 10px rgba(237, 184, 83, 0.5); /* Sombra para selecionado */
+}
+
+.player-box.disabled {
+    opacity: 0.3; /* Menos opacidade */
+    cursor: not-allowed;
+    filter: grayscale(50%); /* Efeito de cinza */
+}
+
+.player-box.disabled:hover {
+    transform: none;
+    border-color: #FFFFFF;
+    box-shadow: none;
+}
+
+#lista-selecionados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Ajuste de tamanho */
+    gap: 15px;
+    margin-top: 25px;
+    max-height: 450px; /* Altura maior */
+    overflow-y: auto;
+    padding-right: 10px; /* Espaçamento para scrollbar */
+}
+
+#lista-selecionados div {
+    background-color: #1a1a1a; /* Cor mais escura */
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 5px solid #EDB853; /* Borda mais grossa */
+    font-weight: bold;
+    transition: background-color 0.3s ease; /* Transição suave */
+}
+
+#lista-selecionados div:hover {
+    background-color: #2a2a2a;
+}
+
+button {
+    background-color: #FE5FAF;
+    color: #000000;
+    padding: 18px 35px; /* Mais padding */
+    border: none;
+    border-radius: 10px; /* Mais arredondado */
+    cursor: pointer;
+    font-size: 20px; /* Fonte maior */
+    font-weight: bold;
+    margin: 30px auto; /* Mais margem */
+    display: block;
+    transition: all 0.3s ease; /* Transição mais suave */
+    text-transform: uppercase;
+    letter-spacing: 1.5px; /* Mais espaçamento */
+    box-shadow: 0 5px 15px rgba(254, 95, 175, 0.4); /* Sombra */
+}
+
+button:hover:not(:disabled) {
+    background-color: #ff4da6;
+    transform: translateY(-4px) scale(1.03); /* Efeito mais pronunciado */
+    box-shadow: 0 8px 20px rgba(254, 95, 175, 0.5);
+}
+
+button:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+    opacity: 0.5; /* Menos opacidade */
+    box-shadow: none;
+}
+
+#escalacao {
+    display: none;
+    opacity: 0; /* Para transição */
+    transition: opacity 0.5s ease-in-out; /* Transição de fade */
+}
+
+#escalacao.visible {
+    display: block;
+    opacity: 1;
+}
+
+.times-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px; /* Mais espaçamento */
+    margin-top: 30px;
+}
+
+.time-bloco {
+    background-color: #0B0B0B;
+    border: 4px solid #EDB853; /* Borda mais grossa */
+    padding: 25px;
+    border-radius: 12px;
+    width: 49%; /* Ajuste de largura */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.time-bloco h4 {
+    color: #FFEEDC;
+    text-align: center;
+    margin: 0 0 25px 0;
+    font-size: 1.5em; /* Aumentado */
+    font-weight: bold;
+    background-color: #EDB853;
+    color: #000000;
+    padding: 12px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.time-bloco ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.time-bloco li {
+    margin-bottom: 12px;
+    padding: 10px;
+    background-color: #1a1a1a;
+    border-radius: 6px;
+    border-left: 5px solid #EDB853;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+}
+
+.time-bloco li:hover {
+    background-color: #2a2a2a;
+}
+
+#reiniciar {
+    background-color: #666;
+    color: #FFFFFF;
+    margin-top: 50px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+#reiniciar:hover {
+    background-color: #777;
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsividade */
+/* Estilos para o novo layout de preview dos times */
+#preview-escalacao {
+    background-color: #0B0B0B !important;
+    padding: 30px !important;
+    border-radius: 15px !important;
+    border: 2px solid #333 !important;
+}
+
+#canvas-escalacao {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    overflow: hidden;
+    border-radius: 8px;
+    aspect-ratio: 1 / 1;
+}
+
+.header {
+    background-color: #000000;
+    color: #fff;
+    text-align: center;
+    padding: 30px 0;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 60px;
+    font-weight: 700;
+    border-bottom: 5px solid #000;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.team-logo {
+    position: absolute;
+    right: 40px;
+    height: 85px;
+    width: auto;
+    border-radius: 5px;
+}
+
+.teams-container {
+    display: flex;
+    flex: 1;
+    height: 100%;
+}
+
+.column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 40px;
+}
+
+.column-claro {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border-right: 2px solid #ccc;
+}
+
+.column-escuro {
+    background-color: #333333;
+    color: #ffffff;
+}
+
+.team-title {
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 4px solid;
+    text-transform: uppercase;
+    font-family: 'Oswald', 'Segoe UI', sans-serif;
+}
+
+.column-claro .team-title {
+    border-color: #1a1a1a;
+}
+
+.column-escuro .team-title {
+    border-color: #ffffff;
+}
+
+.player-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+.player-row {
+    display: flex;
+    align-items: center;
+    font-size: 32px;
+    padding: 10px 0;
+    border-bottom: 1px dashed;
+    font-family: 'Oswald', 'Segoe UI', sans-serif;
+}
+
+.column-claro .player-row {
+    border-color: #ccc;
+}
+
+.column-escuro .player-row {
+    border-color: #555;
+}
+
+.number {
+    font-weight: 700;
+    margin-right: 20px;
+    width: 50px;
+    text-align: right;
+    opacity: 0.7;
+}
+
+.name-placeholder {
+    font-weight: 400;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#download-escalacao-png {
+    background-color: #FE5FAF;
+    color: #000000;
+    padding: 18px 35px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 30px auto;
+    display: block;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    box-shadow: 0 5px 15px rgba(254, 95, 175, 0.4);
+}
+
+#download-escalacao-png:hover:not(:disabled) {
+    background-color: #ff4da6;
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(254, 95, 175, 0.5);
+}
+
+#download-escalacao-png:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+    opacity: 0.5;
+    box-shadow: none;
+}
+
+@media (max-width: 768px) {
+    .times-container {
+        flex-direction: column;
+    }
+    
+    .time-bloco {
+        width: 100%;
+    }
+    
+    #lista-jogadores {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+    
+    h1 {
+        font-size: 2.5em;
+    }
+    
+    h3 {
+        font-size: 1.8em;
+    }
+    
+    button {
+        font-size: 16px;
+        padding: 12px 25px;
+    }
+    
+    #canvas-escalacao {
+        max-width: 100%;
+    }
+    
+    .header {
+        font-size: 40px;
+        padding: 20px 0;
+    }
+    
+    .team-logo {
+        height: 60px;
+        right: 20px;
+    }
+    
+    .column {
+        padding: 15px 20px;
+    }
+    
+    .team-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+    
+    .player-row {
+        font-size: 24px;
+    }
+    
+    .number {
+        width: 40px;
+        margin-right: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2em;
+        letter-spacing: 2px;
+    }
+    
+    h3 {
+        font-size: 1.5em;
+    }
+    
+    main {
+        padding: 15px;
+    }
+    
+    section {
+        padding: 20px;
+    }
+    
+    .player-box {
+        padding: 10px;
+    }
+    
+    #lista-selecionados div {
+        padding: 10px;
+    }
+    
+    .time-bloco {
+        padding: 15px;
+    }
+    
+    .time-bloco h4 {
+        font-size: 1.2em;
+    }
+    
+    .time-bloco li {
+        font-size: 1em;
+    }
+    
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .logo-header {
+        height: 60px;
+    }
+    
+    #canvas-escalacao {
+        max-width: 100%;
+    }
+    
+    .header {
+        font-size: 30px;
+        padding: 15px 0;
+    }
+    
+    .team-logo {
+        height: 50px;
+        right: 15px;
+    }
+    
+    .column {
+        padding: 10px 15px;
+    }
+    
+    .team-title {
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+    
+    .player-row {
+        font-size: 18px;
+    }
+    
+    .number {
+        width: 35px;
+        margin-right: 10px;
+    }
+}
+
